@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5ef">
+  <meta name="description" content="Ganti scroll tanpa akhir dengan fakta menarik, sumber tepercaya, dan latihan berpikir kritis.">
+  <title>Sela — jeda kecil, ide baru</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f5ef;
+      --white: #fffefa;
+      --ink: #18241e;
+      --muted: #778078;
+      --line: #e4e7de;
+      --green: #244b39;
+      --green-dark: #19392b;
+      --lime: #d5ee8b;
+      --orange: #e7855b;
+      --soft-green: #e9eee6;
+      --shadow: 0 18px 48px rgba(30, 48, 37, .07);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); }
+    button, textarea { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid #e7855b; outline-offset: 3px; }
+    a { color: inherit; }
+
+    .app-shell { display: grid; grid-template-columns: 246px minmax(0, 1fr); min-height: 100vh; }
+    .sidebar { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; padding: 27px 18px 20px; border-right: 1px solid var(--line); background: rgba(250, 250, 245, .8); }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 10px; text-decoration: none; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px; background: var(--green); color: var(--lime); }
+    .brand-mark svg { width: 22px; height: 22px; }
+    .brand-name { font-size: 21px; font-weight: 850; letter-spacing: -.075em; }
+    .brand-sub { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .side-label { margin: 43px 11px 11px; color: #a2a99f; font-size: 9px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .side-nav { display: grid; gap: 5px; }
+    .nav-button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 0 13px; border: 0; border-radius: 12px; background: transparent; color: #68746b; cursor: pointer; text-align: left; transition: background .18s, color .18s, transform .18s; }
+    .nav-button:hover { background: #ecefe8; color: var(--ink); }
+    .nav-button:active { transform: scale(.985); }
+    .nav-button[aria-current="page"] { background: #e8ede4; color: var(--green-dark); font-weight: 750; }
+    .nav-button svg { flex: 0 0 auto; width: 18px; height: 18px; }
+    .nav-count { margin-left: auto; color: #89948b; font-size: 11px; font-weight: 700; }
+    .sidebar-bottom { margin-top: auto; }
+    .side-note { padding: 17px 16px 16px; border: 1px solid #e5e8df; border-radius: 16px; background: var(--white); }
+    .note-icon { display: grid; width: 30px; height: 30px; margin-bottom: 13px; place-items: center; border-radius: 10px; background: #eff2df; color: #677942; }
+    .note-icon svg { width: 16px; height: 16px; }
+    .side-note strong { display: block; margin-bottom: 5px; font-size: 12px; }
+    .side-note p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .local-note { margin: 13px 8px 0; color: #98a097; font-size: 10px; line-height: 1.5; }
+
+    .workspace { width: 100%; max-width: 1430px; margin: 0 auto; padding: 42px clamp(25px, 4vw, 62px) 54px; }
+    .topline { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 36px; }
+    .date-line { display: flex; align-items: center; gap: 9px; color: #8b958c; font-size: 11px; font-weight: 700; letter-spacing: .075em; text-transform: uppercase; }
+    .date-dot { width: 7px; height: 7px; border-radius: 50%; background: #92ad60; box-shadow: 0 0 0 4px #e7eedb; }
+    .topline-note { display: flex; align-items: center; gap: 7px; color: #748076; font-size: 11px; font-weight: 650; }
+    .topline-note svg { width: 15px; height: 15px; color: var(--orange); }
+    .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 30px; }
+    .eyebrow { margin: 0 0 13px; color: #8a968c; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 720px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(38px, 5vw, 59px); font-weight: 500; letter-spacing: -.055em; line-height: 1.03; }
+    h1 em { color: #648260; font-weight: 500; }
+    .intro-copy { max-width: 590px; margin: 14px 0 0; color: #7b857d; font-size: 13px; line-height: 1.65; }
+    .habit-pill { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid #e3e7dc; border-radius: 14px; background: rgba(255, 255, 250, .7); }
+    .habit-pill .pill-icon { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 10px; background: #f5e9df; color: #b96f4c; }
+    .pill-icon svg { width: 16px; height: 16px; }
+    .habit-pill strong { display: block; font-size: 11px; }
+    .habit-pill span { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+
+    .category-bar { display: flex; align-items: center; gap: 8px; margin: 29px 0 22px; overflow-x: auto; scrollbar-width: none; }
+    .category-bar::-webkit-scrollbar { display: none; }
+    .category-label { flex: 0 0 auto; margin-right: 5px; color: #9aa29a; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .category-button { flex: 0 0 auto; padding: 9px 13px; border: 1px solid #e3e6dd; border-radius: 999px; background: transparent; color: #717b72; font-size: 11px; font-weight: 680; cursor: pointer; transition: background .18s, border-color .18s, color .18s; }
+    .category-button:hover { border-color: #c8d1c4; color: var(--green); }
+    .category-button[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
+
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 254px; align-items: start; gap: 22px; }
+    .main-panel { min-width: 0; }
+    .fact-card { position: relative; overflow: hidden; min-height: 497px; padding: 25px clamp(23px, 3.2vw, 42px) 29px; border-radius: 24px; background: var(--green-dark); box-shadow: 0 22px 50px rgba(25, 57, 43, .13); color: #f7f8f1; isolation: isolate; }
+    .fact-card::before, .fact-card::after { position: absolute; z-index: -1; border: 1px solid rgba(213, 238, 139, .12); border-radius: 50%; content: ""; pointer-events: none; }
+    .fact-card::before { top: -172px; right: -106px; width: 350px; height: 350px; box-shadow: 0 0 0 26px rgba(213, 238, 139, .025), 0 0 0 53px rgba(213, 238, 139, .025); }
+    .fact-card::after { right: 66px; bottom: -270px; width: 400px; height: 400px; border-color: rgba(255, 255, 255, .05); box-shadow: 0 0 0 30px rgba(255, 255, 255, .02), 0 0 0 60px rgba(255, 255, 255, .02); }
+    .fact-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 22px; border-bottom: 1px solid rgba(255, 255, 255, .13); }
+    .fact-labels { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+    .topic-badge { padding: 7px 10px; border: 1px solid rgba(213, 238, 139, .28); border-radius: 99px; color: var(--lime); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .fact-number { color: rgba(245, 248, 239, .56); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .icon-button { display: grid; flex: 0 0 auto; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(255, 255, 255, .19); border-radius: 11px; background: rgba(255, 255, 255, .05); color: rgba(255, 255, 255, .75); cursor: pointer; transition: .18s; }
+    .icon-button:hover, .icon-button.is-saved { border-color: rgba(213, 238, 139, .45); background: rgba(213, 238, 139, .12); color: var(--lime); }
+    .icon-button svg { width: 17px; height: 17px; }
+    .fact-content { max-width: 700px; padding-top: 27px; }
+    .prompt-label { display: flex; align-items: center; gap: 8px; margin: 0 0 13px; color: #b4c88d; font-size: 9px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .prompt-label svg { width: 15px; height: 15px; }
+    .fact-question { max-width: 680px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(29px, 3.3vw, 40px); font-weight: 500; letter-spacing: -.04em; line-height: 1.17; }
+    .fact-subcopy { max-width: 560px; margin: 13px 0 22px; color: rgba(238, 241, 232, .66); font-size: 12px; line-height: 1.6; }
+    .choices { display: grid; gap: 8px; }
+    .choice { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 45px; padding: 8px 13px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 12px; background: rgba(255, 255, 255, .045); color: rgba(248, 249, 244, .88); cursor: pointer; text-align: left; transition: background .17s, border-color .17s, transform .17s; }
+    .choice:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(213, 238, 139, .52); background: rgba(255, 255, 255, .09); }
+    .choice:disabled { cursor: default; }
+    .choice[aria-pressed="true"] { border-color: var(--lime); background: rgba(213, 238, 139, .12); color: white; }
+    .choice-letter { display: grid; flex: 0 0 auto; width: 24px; height: 24px; place-items: center; border-radius: 8px; background: rgba(255, 255, 255, .09); color: #d6dfd0; font-size: 10px; font-weight: 800; }
+    .choice[aria-pressed="true"] .choice-letter { background: var(--lime); color: var(--green-dark); }
+    .choice-text { font-size: 11px; line-height: 1.45; }
+    .reflection-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 15px; margin-top: 18px; }
+    .confidence-label { display: block; margin-bottom: 8px; color: rgba(238, 241, 232, .64); font-size: 10px; font-weight: 700; }
+    .confidence-options { display: flex; flex-wrap: wrap; gap: 6px; }
+    .confidence-button { padding: 7px 10px; border: 1px solid rgba(255, 255, 255, .15); border-radius: 99px; background: transparent; color: rgba(238, 241, 232, .73); font-size: 9px; font-weight: 700; cursor: pointer; }
+    .confidence-button:hover { border-color: rgba(213, 238, 139, .45); }
+    .confidence-button[aria-pressed="true"] { border-color: var(--lime); background: rgba(213, 238, 139, .13); color: var(--lime); }
+    .reveal-button, .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 42px; padding: 0 15px; border: 0; border-radius: 11px; background: var(--lime); color: #223628; font-size: 11px; font-weight: 800; cursor: pointer; transition: transform .18s, background .18s, opacity .18s; }
+    .reveal-button:hover:not(:disabled), .primary-button:hover { transform: translateY(-1px); background: #e2f5a7; }
+    .reveal-button:disabled { opacity: .43; cursor: not-allowed; }
+    .reveal-button svg, .primary-button svg { width: 15px; height: 15px; }
+    .fact-hint { margin: 15px 0 0; color: rgba(238, 241, 232, .47); font-size: 10px; line-height: 1.5; }
+
+    .answer-panel { margin-top: 19px; padding: 20px 20px 19px; border: 1px solid rgba(213, 238, 139, .24); border-radius: 16px; background: rgba(7, 23, 15, .28); animation: appear .35s ease both; }
+    @keyframes appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .answer-status { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; color: #c9e48a; font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .answer-status svg { width: 14px; height: 14px; }
+    .answer-status.is-wrong { color: #f2ad8e; }
+    .answer-title { margin: 0 0 9px; font-family: Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 500; letter-spacing: -.03em; line-height: 1.2; }
+    .answer-copy { margin: 0; color: rgba(242, 245, 237, .78); font-size: 12px; line-height: 1.7; }
+    .answer-note { margin: 13px 0 0; padding: 11px 12px; border-left: 2px solid #bfdb7e; border-radius: 0 9px 9px 0; background: rgba(255, 255, 255, .055); color: rgba(242, 245, 237, .76); font-size: 11px; line-height: 1.55; }
+    .answer-note strong { color: #d8e4bd; }
+    .source-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+    .source-caption { color: rgba(242, 245, 237, .46); font-size: 9px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    .source-link { display: inline-flex; align-items: center; gap: 5px; color: var(--lime); font-size: 10px; font-weight: 700; text-decoration: none; }
+    .source-link:hover { text-decoration: underline; }
+    .source-link svg { width: 12px; height: 12px; }
+    .answer-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 18px; padding-top: 15px; border-top: 1px solid rgba(255, 255, 255, .12); }
+    .answer-footer p { margin: 0; color: rgba(242, 245, 237, .5); font-size: 10px; line-height: 1.5; }
+    .next-button { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid rgba(213, 238, 139, .38); border-radius: 10px; background: rgba(213, 238, 139, .1); color: var(--lime); font-size: 10px; font-weight: 800; cursor: pointer; }
+    .next-button:hover { background: rgba(213, 238, 139, .19); }
+    .next-button svg { width: 14px; height: 14px; }
+
+    .guide-column { display: grid; gap: 13px; }
+    .guide-card { padding: 19px; border: 1px solid #e4e7de; border-radius: 18px; background: var(--white); }
+    .guide-card h2 { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: -.01em; }
+    .guide-card p { margin: 8px 0 0; color: #7a857b; font-size: 11px; line-height: 1.65; }
+    .guide-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .guide-mini-icon { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 10px; background: #eef2e4; color: #657c4c; }
+    .guide-mini-icon svg { width: 15px; height: 15px; }
+    .step-list { display: grid; gap: 10px; margin: 15px 0 0; padding: 0; list-style: none; }
+    .step-list li { display: grid; grid-template-columns: 21px 1fr; gap: 8px; align-items: start; color: #717b72; font-size: 10px; line-height: 1.5; }
+    .step-number { display: grid; width: 19px; height: 19px; place-items: center; border: 1px solid #e4e8df; border-radius: 7px; color: #61765d; font-size: 9px; font-weight: 800; }
+    .progress-card { padding: 18px 19px 17px; border-radius: 18px; background: #e9eee4; }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .progress-title { color: #556650; font-size: 10px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .progress-fraction { color: var(--green); font-size: 11px; font-weight: 800; }
+    .progress-track { display: flex; gap: 5px; margin: 13px 0 11px; }
+    .progress-segment { flex: 1; height: 5px; border-radius: 99px; background: #d4ddce; transition: background .2s; }
+    .progress-segment.is-done { background: #62815b; }
+    .progress-card p { margin: 0; color: #73806f; font-size: 10px; line-height: 1.5; }
+    .stats-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 7px 10px; padding: 17px 19px; border: 1px solid #e4e7de; border-radius: 18px; background: var(--white); }
+    .stats-card span { color: #758076; font-size: 10px; }
+    .stats-card strong { color: var(--green); font-size: 13px; }
+    .stats-divider { grid-column: 1 / -1; height: 1px; margin: 3px 0; background: #edf0e9; }
+    .sidebar-quote { padding: 16px 17px; border-radius: 16px; background: #f2e9df; }
+    .sidebar-quote p { margin: 0; color: #725f50; font-family: Georgia, "Times New Roman", serif; font-size: 15px; line-height: 1.35; }
+    .sidebar-quote span { display: block; margin-top: 8px; color: #a3846d; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+
+    .empty-state, .completion-card { display: flex; min-height: 420px; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(27px, 5vw, 54px); border: 1px solid #e4e7de; border-radius: 24px; background: var(--white); box-shadow: var(--shadow); }
+    .empty-icon { display: grid; width: 50px; height: 50px; margin-bottom: 22px; place-items: center; border-radius: 16px; background: #eff2e6; color: #657c4c; }
+    .empty-icon svg { width: 23px; height: 23px; }
+    .empty-state h2, .completion-card h2 { max-width: 560px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 4vw, 42px); font-weight: 500; letter-spacing: -.04em; line-height: 1.1; }
+    .empty-state p, .completion-card p { max-width: 480px; margin: 12px 0 22px; color: #7b857d; font-size: 12px; line-height: 1.7; }
+    .completion-card { position: relative; overflow: hidden; background: var(--green-dark); color: white; }
+    .completion-card h2 { color: white; }
+    .completion-card p { color: rgba(242, 245, 237, .68); }
+    .completion-card .eyebrow { color: #c5dc8a; }
+    .completion-mark { position: absolute; right: 35px; bottom: 14px; color: rgba(213, 238, 139, .12); font-family: Georgia, "Times New Roman", serif; font-size: 190px; line-height: 1; pointer-events: none; }
+    .saved-grid { display: grid; gap: 12px; }
+    .saved-card { padding: 18px 19px; border: 1px solid #e4e7de; border-radius: 17px; background: var(--white); }
+    .saved-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .saved-card .topic-badge { border-color: #dce5d2; background: #f2f5eb; color: #607351; }
+    .saved-card h3 { margin: 14px 0 6px; font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 500; letter-spacing: -.025em; }
+    .saved-card p { margin: 0; color: #7a857b; font-size: 11px; line-height: 1.6; }
+    .saved-actions { display: flex; align-items: center; gap: 12px; margin-top: 15px; }
+    .text-button { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: var(--green); font-size: 10px; font-weight: 800; cursor: pointer; }
+    .text-button:hover { text-decoration: underline; }
+    .text-button svg { width: 13px; height: 13px; }
+    .remove-button { color: #9a6c5a; }
+    .saved-heading { margin: 0 0 16px; font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 500; letter-spacing: -.04em; }
+    .footer-note { margin-top: 17px; color: #9aa29a; font-size: 10px; line-height: 1.5; text-align: center; }
+
+    @media (max-width: 1030px) {
+      .app-shell { grid-template-columns: 218px minmax(0, 1fr); }
+      .workspace { padding: 34px 27px 44px; }
+      .content-grid { grid-template-columns: minmax(0, 1fr) 225px; gap: 15px; }
+      .fact-card { padding-right: 26px; padding-left: 26px; }
+      .reflection-row { grid-template-columns: 1fr; }
+      .reveal-button { justify-self: start; }
+      .intro { align-items: flex-start; }
+      .habit-pill { margin-top: 11px; }
+    }
+    @media (max-width: 800px) {
+      .app-shell { display: block; }
+      .sidebar { position: static; display: flex; width: 100%; height: auto; flex-direction: row; align-items: center; justify-content: space-between; gap: 18px; padding: 13px 22px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand { padding: 0; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 11px; }
+      .brand-name { font-size: 19px; }
+      .brand-sub, .side-label, .sidebar-bottom { display: none; }
+      .side-nav { display: flex; gap: 5px; }
+      .nav-button { width: auto; min-height: 39px; gap: 8px; padding: 0 11px; font-size: 11px; }
+      .nav-button svg { width: 16px; height: 16px; }
+      .workspace { max-width: 850px; padding: 30px 24px 42px; }
+      .content-grid { grid-template-columns: minmax(0, 1fr); }
+      .guide-column { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .progress-card { grid-row: span 1; }
+      .sidebar-quote { display: none; }
+      .fact-card { min-height: 0; }
+    }
+    @media (max-width: 560px) {
+      .sidebar { padding: 11px 16px; }
+      .nav-button { gap: 6px; min-height: 37px; padding: 0 9px; font-size: 10px; }
+      .nav-button svg { width: 15px; height: 15px; }
+      .workspace { padding: 24px 16px 35px; }
+      .topline { margin-bottom: 27px; }
+      .topline-note { font-size: 0; }
+      .topline-note svg { width: 17px; height: 17px; }
+      .intro { display: block; margin-bottom: 23px; }
+      h1 { max-width: 470px; font-size: clamp(38px, 11vw, 50px); }
+      .intro-copy { font-size: 12px; }
+      .habit-pill { display: inline-flex; margin-top: 16px; }
+      .category-bar { margin: 23px 0 16px; }
+      .category-label { display: none; }
+      .category-button { padding: 8px 11px; font-size: 10px; }
+      .content-grid { gap: 13px; }
+      .fact-card { padding: 20px 18px 21px; border-radius: 19px; }
+      .fact-top { padding-bottom: 17px; }
+      .fact-content { padding-top: 22px; }
+      .fact-question { font-size: 31px; }
+      .fact-subcopy { margin: 10px 0 17px; font-size: 11px; }
+      .choice { min-height: 43px; padding: 7px 10px; }
+      .choice-text { font-size: 10px; }
+      .reflection-row { margin-top: 15px; }
+      .answer-panel { padding: 16px 14px; }
+      .answer-title { font-size: 22px; }
+      .answer-footer { align-items: flex-start; flex-direction: column; }
+      .guide-column { grid-template-columns: 1fr; }
+      .guide-card { padding: 16px; }
+      .progress-card, .stats-card { padding: 16px; }
+      .empty-state, .completion-card { min-height: 350px; border-radius: 19px; }
+      .completion-mark { right: 10px; bottom: -6px; font-size: 130px; }
+      .saved-card { padding: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <a class="brand" href="#" aria-label="Sela, ke beranda" data-action="home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 13.9 9l6.3 2.1-6.3 2.1-1.9 6.2-2-6.2-6.2-2.1L10 9l2-6.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="19.4" cy="4.6" r="1.1" fill="currentColor"/></svg>
+        </span>
+        <span><span class="brand-name">sela.</span><span class="brand-sub">jeda kecil, ide baru</span></span>
+      </a>
+      <p class="side-label">Ruangmu</p>
+      <nav class="side-nav" aria-label="Bagian">
+        <button class="nav-button" type="button" data-action="view-explore" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          Jelajah
+        </button>
+        <button class="nav-button" type="button" data-action="view-saved">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h10.4A1.8 1.8 0 0 1 20 4.8V21l-7-4-7 4V4.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          Tersimpan <span class="nav-count" id="savedNavCount">0</span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-note">
+          <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5v3m0 11v3m8.5-8.5h-3m-11 0h-3m14.5-6-2.1 2.1M8.1 15.9 6 18m12 0-2.1-2.1M8.1 8.1 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/></svg></span>
+          <strong>Bukan feed tanpa akhir.</strong>
+          <p>Lima fakta per sesi. Berhenti sebentar juga bagian dari kebiasaan.</p>
+        </div>
+        <p class="local-note">Fakta punya sumber. Progresmu tersimpan di perangkat ini.</p>
+      </div>
+    </aside>
+
+    <main class="workspace" id="app">
+      <div class="topline">
+        <div class="date-line"><span class="date-dot" aria-hidden="true"></span><span id="dateLine">Ruang baca</span></div>
+        <div class="topline-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m7 7 10 10m0-10L7 17" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".5"/></svg> Bukan cuma tahu. Coba pahami.</div>
+      </div>
+      <header class="intro">
+        <div>
+          <p class="eyebrow">Jeda yang bikin penasaran</p>
+          <h1>Sedikit jeda.<br><em>Segudang rasa ingin tahu.</em></h1>
+          <p class="intro-copy">Ganti scroll tanpa akhir dengan fakta kecil, sumber yang bisa dicek, dan satu tebakan dari pikiranmu sendiri.</p>
+        </div>
+        <div class="habit-pill">
+          <span class="pill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14.2 9.8l6.3 2.2-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.2L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <span><strong>Tanpa jawaban instan dari AI</strong><span>Tebak dulu. Baru buka faktanya.</span></span>
+        </div>
+      </header>
+      <div class="category-bar" id="categoryBar" aria-label="Filter topik"></div>
+      <div class="content-grid">
+        <section class="main-panel" id="mainPanel" aria-live="polite"></section>
+        <aside class="guide-column" aria-label="Panduan dan progres">
+          <section class="guide-card">
+            <div class="guide-top">
+              <h2>Latihan berpikir</h2>
+              <span class="guide-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6m-5 3h4m-5.2-6.5a6 6 0 1 1 6.4 0c-.8.5-1.2 1.1-1.2 1.5h-4c0-.4-.4-1-1.2-1.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <p>Jangan cuma menimbun info. Bangun kebiasaan kecil untuk berpikir sendiri.</p>
+            <ol class="step-list">
+              <li><span class="step-number">1</span><span>Buat tebakan sebelum tahu jawabannya.</span></li>
+              <li><span class="step-number">2</span><span>Nilai seberapa yakin kamu—lalu bandingkan.</span></li>
+              <li><span class="step-number">3</span><span>Buka sumber. Boleh berubah pikiran.</span></li>
+            </ol>
+          </section>
+          <section class="progress-card" aria-label="Progres sesi">
+            <div class="progress-top"><span class="progress-title">Sesi kecilmu</span><span class="progress-fraction" id="progressFraction">0 / 5</span></div>
+            <div class="progress-track" id="progressTrack" aria-hidden="true"></div>
+            <p id="progressCaption">Lima fakta, lalu waktunya jeda.</p>
+          </section>
+          <section class="stats-card" aria-label="Statistik membaca">
+            <span>Fakta unik dibaca</span><strong id="readStat">0</strong>
+            <span class="stats-divider"></span>
+            <span>Tebakan tepat</span><strong id="correctStat">0</strong>
+            <span class="stats-divider"></span>
+            <span>Sesi selesai</span><strong id="sessionsStat">0</strong>
+          </section>
+          <div class="sidebar-quote"><p>“Rasa ingin tahu adalah awal dari kebijaksanaan.”</p><span>Catatan untuk diri sendiri</span></div>
+        </aside>
+      </div>
+      <p class="footer-note">Baca perlahan. Penasaran lebih baik daripada sekadar menggulir.</p>
+    </main>
+  </div>
+
+  <script>
+    const FACTS = [
+      {
+        id: "octopus-hearts", category: "Hewan", question: "Apa yang membuat darah gurita tampak biru?",
+        choices: ["Protein pengangkut oksigen berbasis tembaga", "Protein berbasis zat besi seperti pada manusia", "Pigmen biru dari makanan yang dimakannya"], correct: 0,
+        answer: "Tembaga—dan tiga jantung.", explanation: "Gurita memakai hemocyanin, protein pengangkut oksigen berbasis tembaga. Saat membawa oksigen, darahnya tampak biru. Mereka juga punya tiga jantung: dua membantu mengalirkan darah melalui insang, satu memompa ke seluruh tubuh.",
+        think: "Kalau lingkungannya berbeda, apakah warna darah selalu sama pentingnya? Apa yang ingin kamu cari tahu?",
+        source: "Monterey Bay Aquarium", url: "https://www.montereybayaquarium.org/animals/animals-a-to-z/octopus"
+      },
+      {
+        id: "venus-day", category: "Antariksa", question: "Satu putaran Venus pada porosnya dibanding satu tahun Venus—mana yang lebih lama?",
+        choices: ["Satu tahun Venus", "Satu putaran harinya", "Kira-kira sama lama"], correct: 1,
+        answer: "Hari Venus lebih panjang daripada tahunnya.", explanation: "Venus membutuhkan sekitar 243 hari Bumi untuk berputar sekali pada porosnya, tetapi hanya sekitar 225 hari Bumi untuk mengorbit Matahari. Jadi satu harinya lebih panjang daripada satu tahunnya.",
+        think: "Apa yang kamu maksud saat menyebut “satu hari”—putaran planet, atau waktu dari matahari terbit ke matahari terbit?",
+        source: "NASA — Venus Facts", url: "https://science.nasa.gov/venus/venus-facts/"
+      },
+      {
+        id: "moon-recedes", category: "Antariksa", question: "Apakah Bulan perlahan-lahan menjauh dari Bumi?",
+        choices: ["Ya, sekitar 3,8 cm per tahun", "Tidak, jaraknya selalu tetap", "Ya, sekitar 3,8 m per tahun"], correct: 0,
+        answer: "Ya—sekitar 3,8 sentimeter per tahun.", explanation: "Pengukuran laser yang dipantulkan dari reflektor di Bulan menunjukkan bahwa jarak rata-ratanya bertambah sekitar 3,8 cm per tahun. Perubahan ini sangat pelan; bukan berarti Bulan akan segera pergi jauh.",
+        think: "Bagaimana ilmuwan mengukur perubahan sekecil itu dari jarak ratusan ribu kilometer?",
+        source: "NASA — Moon Facts", url: "https://science.nasa.gov/moon/moon-facts/"
+      },
+      {
+        id: "wombat-cubes", category: "Hewan", question: "Kenapa kotoran wombat berbentuk kubus?",
+        choices: ["Bentuk anusnya seperti cetakan kubus", "Bagian ususnya punya elastisitas yang berbeda", "Wombat sengaja menumpuknya jadi kubus"], correct: 1,
+        answer: "Bentuknya terbentuk di usus, bukan dicetak oleh anus.", explanation: "Penelitian menemukan bahwa bagian-bagian berbeda dari usus wombat memiliki kelenturan yang tidak sama. Kontraksi dan pengeringan selama proses pencernaan membantu membentuk sisi-sisi yang tegas pada kotorannya.",
+        think: "Apa bedanya jawaban yang terdengar masuk akal dengan jawaban yang didukung pengukuran?",
+        source: "Yang dkk. — Soft Matter", url: "https://doi.org/10.1039/C8SM02193E"
+      },
+      {
+        id: "flamingo-pink", category: "Hewan", question: "Dari mana flamingo mendapat warna merah muda pada bulunya?",
+        choices: ["Pigmen dari makanan seperti alga dan udang kecil", "Warna bulunya berubah karena sinar matahari", "Warna asli bulunya selalu merah muda sejak menetas"], correct: 0,
+        answer: "Dari pigmen dalam makanannya.", explanation: "Karotenoid dari alga dan hewan kecil yang dimakan flamingo memberi warna merah muda hingga jingga pada bulunya. Anak flamingo biasanya menetas dengan bulu pucat keabu-abuan; warna itu muncul seiring waktu dan pola makan.",
+        think: "Kalau pola makan berubah, bagian tubuh apa lagi yang mungkin ikut berubah?",
+        source: "San Diego Zoo Wildlife Alliance", url: "https://animals.sandiegozoo.org/animals/flamingo"
+      },
+      {
+        id: "saturn-density", category: "Antariksa", question: "Secara rata-rata, apakah Saturnus lebih rapat atau lebih renggang daripada air?",
+        choices: ["Lebih rapat; hampir dua kali lipat", "Lebih renggang; densitasnya kurang dari air", "Sama, karena keduanya berupa cairan"], correct: 1,
+        answer: "Densitas rata-rata Saturnus lebih rendah daripada air.", explanation: "Densitas rata-rata Saturnus sekitar 0,69 gram per sentimeter kubik, lebih rendah dari air. Karena itu sering dibilang Saturnus “bisa mengapung”—sebagai perbandingan fisika, bukan karena ada lautan raksasa yang realistis untuk menampung planet gas.",
+        think: "Apa yang bisa membuat analogi “Saturnus mengapung” menyesatkan kalau dibaca terlalu harfiah?",
+        source: "NASA — Saturn Facts", url: "https://science.nasa.gov/saturn/facts/"
+      },
+      {
+        id: "cleopatra-moon", category: "Sejarah", question: "Cleopatra hidup lebih dekat ke pembangunan Piramida Agung atau pendaratan manusia pertama di Bulan?",
+        choices: ["Pembangunan Piramida Agung", "Pendaratan di Bulan", "Jarak waktunya hampir sama"], correct: 1,
+        answer: "Pendaratan di Bulan—dengan selisih yang cukup besar.", explanation: "Cleopatra VII hidup pada 69–30 SM. Pendaratan Apollo 11 terjadi pada 1969 M, sekitar dua ribu tahun setelah hidupnya. Piramida Agung Giza dibangun sekitar 2.500 SM, lebih dari dua ribu tahun sebelum Cleopatra.",
+        think: "Kenapa peristiwa kuno kadang terasa lebih berdekatan satu sama lain daripada yang sebenarnya?",
+        source: "Encyclopaedia Britannica — Cleopatra", url: "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
+      },
+      {
+        id: "giraffe-neck", category: "Hewan", question: "Berapa ruas tulang leher jerapah—dan bagaimana jumlah itu dibanding manusia?",
+        choices: ["Jerapah 7, sama seperti manusia", "Jerapah 14, manusia 7", "Jerapah 7, manusia 5"], correct: 0,
+        answer: "Biasanya tujuh—sama dengan manusia.", explanation: "Jerapah punya tujuh ruas tulang leher seperti kebanyakan mamalia, termasuk manusia. Bedanya, tiap ruas jerapah memanjang jauh lebih besar. Leher panjang tidak berarti jumlah ruasnya lebih banyak.",
+        think: "Apa contoh lain ketika bentuk suatu bagian berubah, tapi jumlah bagiannya tetap?",
+        source: "San Diego Zoo Wildlife Alliance", url: "https://animals.sandiegozoo.org/animals/giraffe"
+      },
+      {
+        id: "sunlight-time", category: "Antariksa", question: "Cahaya Matahari yang sampai ke Bumi berangkat kira-kira berapa lama sebelumnya?",
+        choices: ["Sekitar 8 menit", "Kurang dari satu detik", "Sekitar 8 jam"], correct: 0,
+        answer: "Sekitar 8 menit 20 detik.", explanation: "Cahaya bergerak sangat cepat, tetapi Matahari berada sekitar 150 juta kilometer dari Bumi. Jadi sinar yang kita lihat saat ini meninggalkan permukaan Matahari kira-kira 8 menit 20 detik yang lalu.",
+        think: "Kalau Matahari tiba-tiba berubah, kapan kita akan mengetahuinya lewat cahayanya?",
+        source: "NASA — Sun Facts", url: "https://science.nasa.gov/sun/facts/"
+      },
+      {
+        id: "banana-berry", category: "Botani", question: "Dalam pengertian botani, mana yang termasuk buah beri sejati?",
+        choices: ["Pisang, bukan stroberi", "Stroberi, bukan pisang", "Keduanya selalu disebut beri secara botani"], correct: 0,
+        answer: "Pisang termasuk beri botani; stroberi bukan beri sejati.", explanation: "Dalam botani, “beri” punya definisi khusus berdasarkan cara buah berkembang dari bunga. Pisang memenuhi definisi itu. Stroberi adalah buah agregat aksesori—jadi nama sehari-harinya tidak selalu cocok dengan kategorinya di botani.",
+        think: "Apa contoh lain ketika definisi sehari-hari berbeda dari definisi ilmiah?",
+        source: "Encyclopaedia Britannica — Bananas and berries", url: "https://www.britannica.com/story/bananas-are-berries-and-raspberries-arent-really"
+      }
+    ];
+
+    const CATEGORIES = ["Semua", ...new Set(FACTS.map((fact) => fact.category))];
+    const STORAGE_KEY = "sela-progress-v1";
+    const mainPanel = document.querySelector("#mainPanel");
+    const categoryBar = document.querySelector("#categoryBar");
+    const defaultStats = { seenIds: [], correctIds: [], sessionsCompleted: 0, savedIds: [] };
+
+    function readStats() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return {
+          seenIds: Array.isArray(stored.seenIds) ? stored.seenIds : [],
+          correctIds: Array.isArray(stored.correctIds) ? stored.correctIds : [],
+          sessionsCompleted: Number.isFinite(stored.sessionsCompleted) ? stored.sessionsCompleted : 0,
+          savedIds: Array.isArray(stored.savedIds) ? stored.savedIds : []
+        };
+      } catch {
+        return { ...defaultStats };
+      }
+    }
+
+    const stats = readStats();
+    const state = {
+      view: "explore",
+      category: "Semua",
+      currentFactId: FACTS[0].id,
+      sessionReadIds: new Set(),
+      guess: null,
+      confidence: null,
+      note: "",
+      revealed: false,
+      showCompletion: false,
+      savedIds: new Set(stats.savedIds)
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          seenIds: stats.seenIds,
+          correctIds: stats.correctIds,
+          sessionsCompleted: stats.sessionsCompleted,
+          savedIds: [...state.savedIds]
+        }));
+      } catch { /* Storage may be unavailable; the session still works in memory. */ }
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+    }
+
+    function visibleFacts() {
+      if (state.view === "saved") return FACTS.filter((fact) => state.savedIds.has(fact.id));
+      return state.category === "Semua" ? FACTS : FACTS.filter((fact) => fact.category === state.category);
+    }
+
+    function currentFact() {
+      return FACTS.find((fact) => fact.id === state.currentFactId) || visibleFacts()[0] || FACTS[0];
+    }
+
+    function sessionTarget() {
+      return Math.min(5, Math.max(1, visibleFacts().length));
+    }
+
+    function renderCategories() {
+      categoryBar.hidden = state.view !== "explore";
+      if (categoryBar.hidden) return;
+      categoryBar.innerHTML = `<span class="category-label">Topik</span>${CATEGORIES.map((category) => `
+        <button class="category-button" type="button" data-action="category" data-category="${escapeHtml(category)}" aria-pressed="${state.category === category}">${escapeHtml(category)}</button>
+      `).join("")}`;
+    }
+
+    function renderProgress() {
+      const target = sessionTarget();
+      const progress = Math.min(state.sessionReadIds.size, target);
+      document.querySelector("#progressFraction").textContent = `${progress} / ${target}`;
+      document.querySelector("#progressTrack").innerHTML = Array.from({ length: target }, (_, index) => `<span class="progress-segment ${index < progress ? "is-done" : ""}"></span>`).join("");
+      document.querySelector("#progressCaption").textContent = state.showCompletion ? "Sesi selesai. Ambil jeda sebelum mulai lagi." : `${target} fakta dalam sesi ini, lalu waktunya jeda.`;
+      document.querySelector("#readStat").textContent = stats.seenIds.length;
+      document.querySelector("#correctStat").textContent = stats.correctIds.length;
+      document.querySelector("#sessionsStat").textContent = stats.sessionsCompleted;
+      document.querySelector("#savedNavCount").textContent = state.savedIds.size;
+      document.querySelectorAll(".nav-button").forEach((button) => {
+        const isCurrent = (state.view === "explore" && button.dataset.action === "view-explore") || (state.view === "saved" && button.dataset.action === "view-saved");
+        if (isCurrent) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+    }
+
+    function bookmarkButton(fact) {
+      const saved = state.savedIds.has(fact.id);
+      return `<button class="icon-button ${saved ? "is-saved" : ""}" type="button" data-action="toggle-save" data-id="${fact.id}" aria-label="${saved ? "Hapus dari" : "Simpan ke"} koleksi" title="${saved ? "Hapus dari koleksi" : "Simpan fakta"}">
+        <svg viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" aria-hidden="true"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h10.4A1.8 1.8 0 0 1 20 4.8V21l-7-4-7 4V4.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      </button>`;
+    }
+
+    function renderExplore() {
+      if (state.showCompletion) {
+        mainPanel.innerHTML = `<section class="completion-card">
+          <p class="eyebrow">Sesi selesai</p>
+          <h2>Lima fakta sudah cukup untuk hari ini.</h2>
+          <p>Kamu sudah memberi ruang untuk berpikir, bukan cuma menggulir. Tutup tab ini atau mulai sesi baru kapan pun kamu mau.</p>
+          <button class="primary-button" type="button" data-action="new-session">Mulai sesi baru <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="completion-mark" aria-hidden="true">✓</span>
+        </section>`;
+        return;
+      }
+
+      const fact = currentFact();
+      const target = sessionTarget();
+      const isCorrect = state.guess === fact.correct;
+      const confidenceLabels = ["Masih menebak", "Lumayan yakin", "Yakin banget"];
+      const choiceMarkup = fact.choices.map((choice, index) => {
+        let stateClass = "";
+        if (state.revealed && index === fact.correct) stateClass = " is-correct";
+        else if (state.revealed && index === state.guess) stateClass = " is-incorrect";
+        return `<button class="choice${state.guess === index ? " is-selected" : ""}${stateClass}" type="button" data-action="guess" data-value="${index}" aria-pressed="${state.guess === index}" ${state.revealed ? "disabled" : ""}>
+          <span class="choice-letter">${String.fromCharCode(65 + index)}</span><span class="choice-text">${escapeHtml(choice)}</span>
+        </button>`;
+      }).join("");
+
+      mainPanel.innerHTML = `<article class="fact-card">
+        <div class="fact-top">
+          <div class="fact-labels"><span class="topic-badge">${escapeHtml(fact.category)}</span><span class="fact-number">${String(state.sessionReadIds.size + (state.revealed && !state.sessionReadIds.has(fact.id) ? 1 : 0)).padStart(2, "0")} / ${String(target).padStart(2, "0")} dalam sesi</span></div>
+          ${bookmarkButton(fact)}
+        </div>
+        <div class="fact-content">
+          <p class="prompt-label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18h6m-5 3h4m-5.2-6.5a6 6 0 1 1 6.4 0c-.8.5-1.2 1.1-1.2 1.5h-4c0-.4-.4-1-1.2-1.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Tebak sebelum membuka</p>
+          <h2 class="fact-question">${escapeHtml(fact.question)}</h2>
+          <p class="fact-subcopy">Pilih jawaban yang paling masuk akal buatmu. Salah juga boleh—yang penting kamu mencoba berpikir dulu.</p>
+          <div class="choices" role="group" aria-label="Pilih tebakan">${choiceMarkup}</div>
+          ${state.revealed ? "" : `<div class="reflection-row">
+            <div><span class="confidence-label">Seberapa yakin kamu?</span><div class="confidence-options" role="group" aria-label="Tingkat keyakinan">${confidenceLabels.map((label, index) => `<button class="confidence-button" type="button" data-action="confidence" data-value="${index}" aria-pressed="${state.confidence === index}">${label}</button>`).join("")}</div></div>
+            <button class="reveal-button" type="button" data-action="reveal" ${state.guess === null || state.confidence === null ? "disabled" : ""}>Buka faktanya <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div><p class="fact-hint">Satu tebakan + satu tingkat keyakinan. Nggak perlu sempurna, cukup jujur.</p>`}
+          ${state.revealed ? `<section class="answer-panel" aria-label="Penjelasan fakta">
+            <div class="answer-status ${isCorrect ? "" : "is-wrong"}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${isCorrect ? "Tebakanmu tepat" : "Tebakan meleset—jadi tahu sekarang"} · ${confidenceLabels[state.confidence]}</div>
+            <h3 class="answer-title">${escapeHtml(fact.answer)}</h3>
+            <p class="answer-copy">${escapeHtml(fact.explanation)}</p>
+            <p class="answer-note"><strong>Pikirkan lagi:</strong> ${escapeHtml(fact.think)}</p>
+            <div class="source-row"><span class="source-caption">Baca sumber</span><a class="source-link" href="${escapeHtml(fact.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(fact.source)} <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5h5v5m-.5-4.5L11 13m-2-6H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            <div class="answer-footer"><p>${state.sessionReadIds.size >= target ? "Sesi selesai—waktu yang pas untuk jeda." : "Nggak ada feed yang harus dikejar. Lanjut hanya kalau kamu mau."}</p><button class="next-button" type="button" data-action="next">${state.sessionReadIds.size >= target ? "Tutup sesi" : "Fakta berikutnya"}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </section>` : ""}
+        </div>
+      </article>`;
+    }
+
+    function renderSaved() {
+      const saved = visibleFacts();
+      if (!saved.length) {
+        mainPanel.innerHTML = `<section class="empty-state"><span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h10.4A1.8 1.8 0 0 1 20 4.8V21l-7-4-7 4V4.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><p class="eyebrow">Koleksi kamu</p><h2>Belum ada fakta yang disimpan.</h2><p>Saat menemukan fakta yang ingin kamu ingat, klik ikon penanda di pojok kartu.</p><button class="primary-button" type="button" data-action="view-explore">Jelajahi fakta <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></section>`;
+        return;
+      }
+      mainPanel.innerHTML = `<h2 class="saved-heading">Fakta yang kamu simpan</h2><div class="saved-grid">${saved.map((fact) => `<article class="saved-card">
+        <div class="saved-card-top"><span class="topic-badge">${escapeHtml(fact.category)}</span>${bookmarkButton(fact)}</div>
+        <h3>${escapeHtml(fact.question)}</h3><p>${escapeHtml(fact.explanation)}</p>
+        <div class="saved-actions"><button class="text-button" type="button" data-action="open-fact" data-id="${fact.id}">Latihan lagi <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="text-button" href="${escapeHtml(fact.url)}" target="_blank" rel="noopener noreferrer">Sumber <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5h5v5m-.5-4.5L11 13m-2-6H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </article>`).join("")}</div>`;
+    }
+
+    function render() {
+      renderCategories();
+      renderProgress();
+      if (state.view === "saved") renderSaved();
+      else renderExplore();
+    }
+
+    function resetCard(factId) {
+      state.currentFactId = factId;
+      state.guess = null;
+      state.confidence = null;
+      state.note = "";
+      state.revealed = false;
+      state.showCompletion = false;
+    }
+
+    function setCategory(category) {
+      state.category = category;
+      state.view = "explore";
+      state.sessionReadIds = new Set();
+      resetCard(visibleFacts()[0]?.id || FACTS[0].id);
+      render();
+    }
+
+    function revealFact() {
+      if (state.guess === null || state.confidence === null || state.revealed) return;
+      state.revealed = true;
+      const fact = currentFact();
+      if (!state.sessionReadIds.has(fact.id)) state.sessionReadIds.add(fact.id);
+      if (!stats.seenIds.includes(fact.id)) stats.seenIds.push(fact.id);
+      if (state.guess === fact.correct && !stats.correctIds.includes(fact.id)) stats.correctIds.push(fact.id);
+      persist();
+      render();
+    }
+
+    function advance() {
+      const target = sessionTarget();
+      if (state.sessionReadIds.size >= target) {
+        if (!state.showCompletion) stats.sessionsCompleted += 1;
+        state.showCompletion = true;
+        persist();
+        render();
+        return;
+      }
+      const list = visibleFacts();
+      const currentIndex = list.findIndex((fact) => fact.id === state.currentFactId);
+      const nextFact = list.slice(currentIndex + 1).find((fact) => !state.sessionReadIds.has(fact.id)) || list.find((fact) => !state.sessionReadIds.has(fact.id));
+      if (!nextFact) {
+        state.showCompletion = true;
+        render();
+        return;
+      }
+      resetCard(nextFact.id);
+      render();
+    }
+
+    function beginNewSession() {
+      state.sessionReadIds = new Set();
+      state.showCompletion = false;
+      const list = visibleFacts();
+      const currentIndex = list.findIndex((fact) => fact.id === state.currentFactId);
+      const next = list[(currentIndex + 1 + list.length) % list.length] || FACTS[0];
+      resetCard(next.id);
+      render();
+    }
+
+    document.querySelector("#dateLine").textContent = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action], a[data-action]");
+      if (!button) return;
+      const { action } = button.dataset;
+      if (action === "category") setCategory(button.dataset.category);
+      if (action === "view-explore" || action === "home") {
+        state.view = "explore";
+        render();
+      }
+      if (action === "view-saved") {
+        state.view = "saved";
+        render();
+      }
+      if (action === "guess" && !state.revealed) {
+        state.guess = Number(button.dataset.value);
+        render();
+      }
+      if (action === "confidence" && !state.revealed) {
+        state.confidence = Number(button.dataset.value);
+        render();
+      }
+      if (action === "reveal") revealFact();
+      if (action === "toggle-save") {
+        const id = button.dataset.id;
+        if (state.savedIds.has(id)) state.savedIds.delete(id);
+        else state.savedIds.add(id);
+        persist();
+        render();
+      }
+      if (action === "next") advance();
+      if (action === "new-session") beginNewSession();
+      if (action === "open-fact") {
+        const fact = FACTS.find((item) => item.id === button.dataset.id);
+        if (fact) {
+          state.category = "Semua";
+          state.view = "explore";
+          resetCard(fact.id);
+          render();
+        }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

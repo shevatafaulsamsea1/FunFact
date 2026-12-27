@@ -20,9 +20,142 @@
       --orange: #e7855b;
       --soft-green: #e9eee6;
       --shadow: 0 18px 48px rgba(30, 48, 37, .07);
+      --ambient-glow: rgba(213, 238, 139, .1);
+      --theme-glow: rgba(213, 238, 139, .12);
+      --theme-glow-soft: rgba(213, 238, 139, .025);
+      --theme-glow-faint: rgba(255, 255, 255, .05);
+      --theme-text-accent: #b4c88d;
+      --card-surface: linear-gradient(135deg, #19392b, #1d4432);
+      --card-shadow: rgba(25, 57, 43, .13);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
+    }
+
+    :root[data-theme="antariksa"] {
+      --paper: #f0eff7;
+      --white: #fbfaff;
+      --ink: #211d38;
+      --muted: #77728c;
+      --line: #e3e0ed;
+      --green: #6953a3;
+      --green-dark: #1e1939;
+      --lime: #d4c5ff;
+      --orange: #dc927e;
+      --soft-green: #ece8f7;
+      --shadow: 0 18px 48px rgba(48, 35, 90, .09);
+      --ambient-glow: rgba(145, 120, 213, .15);
+      --theme-glow: rgba(205, 188, 255, .25);
+      --theme-glow-soft: rgba(205, 188, 255, .04);
+      --theme-glow-faint: rgba(205, 188, 255, .09);
+      --theme-text-accent: #d2c4ff;
+      --card-surface: radial-gradient(1.5px 1.5px at 12% 17%, rgba(255,255,255,.78) 50%, transparent 100%), radial-gradient(1px 1px at 79% 27%, rgba(255,255,255,.65) 50%, transparent 100%), radial-gradient(1px 1px at 63% 76%, rgba(255,255,255,.55) 50%, transparent 100%), radial-gradient(1.2px 1.2px at 91% 56%, rgba(255,255,255,.72) 50%, transparent 100%), radial-gradient(ellipse at 78% 22%, rgba(117, 92, 180, .3), transparent 42%), linear-gradient(135deg, #1e1939, #29214d 68%, #18162f);
+      --card-shadow: rgba(39, 27, 83, .2);
+    }
+
+    :root[data-theme="hewan"] {
+      --paper: #f5f2e9;
+      --white: #fffdf7;
+      --ink: #292b23;
+      --muted: #77796d;
+      --line: #e6e1d5;
+      --green: #536b45;
+      --green-dark: #253b2d;
+      --lime: #e7c47f;
+      --orange: #cf8157;
+      --soft-green: #e9eddf;
+      --shadow: 0 18px 48px rgba(54, 52, 32, .08);
+      --ambient-glow: rgba(200, 151, 74, .13);
+      --theme-glow: rgba(239, 203, 127, .22);
+      --theme-glow-soft: rgba(239, 203, 127, .035);
+      --theme-glow-faint: rgba(239, 203, 127, .08);
+      --theme-text-accent: #e7c47f;
+      --card-surface: linear-gradient(135deg, #253b2d, #304832 70%, #26382a);
+      --card-shadow: rgba(39, 57, 40, .16);
+    }
+
+    :root[data-theme="sejarah"] {
+      --paper: #f5eee7;
+      --white: #fffaf4;
+      --ink: #332629;
+      --muted: #82736e;
+      --line: #e9ddd2;
+      --green: #815548;
+      --green-dark: #3c292e;
+      --lime: #e7c294;
+      --orange: #ba7156;
+      --soft-green: #f1e5dc;
+      --shadow: 0 18px 48px rgba(75, 43, 41, .09);
+      --ambient-glow: rgba(171, 104, 79, .13);
+      --theme-glow: rgba(231, 194, 148, .24);
+      --theme-glow-soft: rgba(231, 194, 148, .035);
+      --theme-glow-faint: rgba(231, 194, 148, .08);
+      --theme-text-accent: #e7c294;
+      --card-surface: linear-gradient(135deg, #3c292e, #50353a 68%, #33262e);
+      --card-shadow: rgba(67, 42, 46, .17);
+    }
+
+    :root[data-theme="botani"] {
+      --paper: #f0f4ed;
+      --white: #fbfff9;
+      --ink: #23352b;
+      --muted: #748175;
+      --line: #dfe8dd;
+      --green: #4b7659;
+      --green-dark: #203b2e;
+      --lime: #d3e7a1;
+      --orange: #cf8c9d;
+      --soft-green: #e4eee1;
+      --shadow: 0 18px 48px rgba(36, 67, 44, .08);
+      --ambient-glow: rgba(130, 171, 113, .15);
+      --theme-glow: rgba(211, 231, 161, .22);
+      --theme-glow-soft: rgba(211, 231, 161, .035);
+      --theme-glow-faint: rgba(211, 231, 161, .08);
+      --theme-text-accent: #d3e7a1;
+      --card-surface: linear-gradient(135deg, #203b2e, #1d4537 68%, #263d33);
+      --card-shadow: rgba(32, 67, 46, .16);
+    }
+
+    :root[data-theme="bumi-laut"] {
+      --paper: #edf4f7;
+      --white: #f9fdff;
+      --ink: #23343b;
+      --muted: #73828a;
+      --line: #dce7eb;
+      --green: #347687;
+      --green-dark: #153642;
+      --lime: #95e5da;
+      --orange: #e3a06e;
+      --soft-green: #e1eef1;
+      --shadow: 0 18px 48px rgba(31, 75, 93, .09);
+      --ambient-glow: rgba(70, 155, 174, .14);
+      --theme-glow: rgba(149, 229, 218, .24);
+      --theme-glow-soft: rgba(149, 229, 218, .035);
+      --theme-glow-faint: rgba(149, 229, 218, .08);
+      --theme-text-accent: #a9eee3;
+      --card-surface: radial-gradient(ellipse at 82% 16%, rgba(45, 133, 161, .32), transparent 40%), linear-gradient(135deg, #153642, #194453 68%, #163b49);
+      --card-shadow: rgba(25, 68, 86, .17);
+    }
+
+    :root[data-theme="fisika"] {
+      --paper: #eff3f4;
+      --white: #fbfdfd;
+      --ink: #243238;
+      --muted: #718087;
+      --line: #dce5e7;
+      --green: #397b8b;
+      --green-dark: #192f3b;
+      --lime: #f2d16d;
+      --orange: #e68759;
+      --soft-green: #e4eef0;
+      --shadow: 0 18px 48px rgba(31, 62, 75, .09);
+      --ambient-glow: rgba(84, 174, 190, .14);
+      --theme-glow: rgba(160, 229, 238, .23);
+      --theme-glow-soft: rgba(160, 229, 238, .035);
+      --theme-glow-faint: rgba(160, 229, 238, .08);
+      --theme-text-accent: #a6e8ef;
+      --card-surface: radial-gradient(ellipse at 83% 18%, rgba(72, 176, 203, .3), transparent 36%), linear-gradient(135deg, #192f3b, #203b4b 68%, #172b37);
+      --card-shadow: rgba(31, 62, 75, .18);
     }
 
     * { box-sizing: border-box; }
@@ -187,6 +320,48 @@
     .saved-heading { margin: 0 0 16px; font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 500; letter-spacing: -.04em; }
     .footer-note { margin-top: 17px; color: #9aa29a; font-size: 10px; line-height: 1.5; text-align: center; }
 
+    .app-shell { background: radial-gradient(ellipse at 88% 0, var(--ambient-glow), transparent 36%), var(--paper); transition: background .35s ease; }
+    .sidebar { background: var(--paper); }
+    .nav-button:hover { background: var(--soft-green); color: var(--ink); }
+    .nav-button[aria-current="page"] { background: var(--soft-green); color: var(--green-dark); }
+    .note-icon, .guide-mini-icon, .empty-icon { background: var(--soft-green); color: var(--green); }
+    .date-dot { background: var(--green); box-shadow: 0 0 0 4px var(--soft-green); }
+    .topline-note svg, .habit-pill .pill-icon { color: var(--orange); }
+    h1 em { color: var(--green); }
+    .habit-pill { border-color: var(--line); background: var(--white); }
+    .habit-pill .pill-icon { background: var(--soft-green); }
+    .category-button { border-color: var(--line); color: var(--muted); }
+    .category-button:hover { border-color: var(--green); color: var(--green); }
+    .fact-card { background: var(--card-surface); box-shadow: 0 22px 50px var(--card-shadow); transition: background .35s ease, box-shadow .35s ease; }
+    .fact-card::before, .fact-card::after { border-color: var(--theme-glow); }
+    .fact-card::before { box-shadow: 0 0 0 26px var(--theme-glow-soft), 0 0 0 53px var(--theme-glow-soft); }
+    .fact-card::after { border-color: var(--theme-glow-faint); box-shadow: 0 0 0 30px var(--theme-glow-soft), 0 0 0 60px var(--theme-glow-soft); }
+    .topic-badge { border-color: var(--theme-glow); }
+    .prompt-label { color: var(--theme-text-accent); }
+    .choice:hover:not(:disabled), .confidence-button:hover { border-color: var(--theme-glow); }
+    .choice[aria-pressed="true"], .confidence-button[aria-pressed="true"] { border-color: var(--lime); }
+    .reveal-button, .primary-button { background: var(--lime); color: var(--green-dark); }
+    .answer-status { color: var(--lime); }
+    .answer-note { border-left-color: var(--lime); }
+    .answer-note strong, .source-link { color: var(--theme-text-accent); }
+    .next-button { border-color: var(--theme-glow); background: var(--theme-glow-soft); color: var(--lime); }
+    .guide-card, .stats-card, .side-note, .saved-card { border-color: var(--line); background: var(--white); }
+    .guide-card p, .saved-card p { color: var(--muted); }
+    .step-number { border-color: var(--line); color: var(--green); }
+    .progress-card { background: var(--soft-green); }
+    .progress-title, .progress-fraction, .stats-card strong { color: var(--green); }
+    .progress-segment { background: var(--line); }
+    .progress-segment.is-done { background: var(--green); }
+    .sidebar-quote { background: var(--soft-green); }
+    .sidebar-quote p { color: var(--green-dark); }
+    .sidebar-quote span { color: var(--green); }
+    .completion-card { background: var(--card-surface); }
+    .completion-card .eyebrow { color: var(--theme-text-accent); }
+    .completion-mark { color: var(--theme-glow-faint); }
+    .saved-card .topic-badge { border-color: var(--line); background: var(--soft-green); color: var(--green); }
+    .text-button { color: var(--green); }
+    .footer-note { color: var(--muted); }
+
     @media (max-width: 1030px) {
       .app-shell { grid-template-columns: 218px minmax(0, 1fr); }
       .workspace { padding: 34px 27px 44px; }
@@ -292,7 +467,7 @@
         <div>
           <p class="eyebrow">Jeda yang bikin penasaran</p>
           <h1>Sedikit jeda.<br><em>Segudang rasa ingin tahu.</em></h1>
-          <p class="intro-copy">Ganti scroll tanpa akhir dengan fakta kecil, sumber yang bisa dicek, dan satu tebakan dari pikiranmu sendiri.</p>
+          <p class="intro-copy">Ganti scroll tanpa akhir dengan fakta kecil, sumber yang bisa dicek, dan satu tebakan dari pikiranmu sendiri. Urutan pertanyaan diacak setiap kali halaman dibuka ulang; ada <strong id="factCatalogCount">30</strong> fakta untuk dijelajahi.</p>
         </div>
         <div class="habit-pill">
           <span class="pill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14.2 9.8l6.3 2.2-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.2L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
@@ -334,6 +509,7 @@
     </main>
   </div>
 
+  <script src="facts.js"></script>
   <script>
     const FACTS = [
       {
@@ -405,10 +581,178 @@
         answer: "Pisang termasuk beri botani; stroberi bukan beri sejati.", explanation: "Dalam botani, “beri” punya definisi khusus berdasarkan cara buah berkembang dari bunga. Pisang memenuhi definisi itu. Stroberi adalah buah agregat aksesori—jadi nama sehari-harinya tidak selalu cocok dengan kategorinya di botani.",
         think: "Apa contoh lain ketika definisi sehari-hari berbeda dari definisi ilmiah?",
         source: "Encyclopaedia Britannica — Bananas and berries", url: "https://www.britannica.com/story/bananas-are-berries-and-raspberries-arent-really"
+      },
+      {
+        id: "venus-retrograde", category: "Antariksa", question: "Di Venus, Matahari terbit dari arah mana?",
+        choices: ["Timur, seperti di Bumi", "Barat", "Matahari tidak pernah terbit"], correct: 1,
+        answer: "Di barat.", explanation: "Venus berputar ke arah yang berlawanan dari kebanyakan planet. Karena itu Matahari tampak terbit di barat dan terbenam di timur. Ini fakta terpisah dari lamanya satu hari Venus dibanding satu tahunnya.",
+        think: "Bagaimana arah rotasi sebuah planet memengaruhi hal yang kita lihat dari permukaannya?",
+        source: "NASA — Venus Facts", url: "https://science.nasa.gov/venus/facts/"
+      },
+      {
+        id: "neptune-winds", category: "Antariksa", question: "Planet mana yang punya angin tercepat di Tata Surya?",
+        choices: ["Jupiter", "Bumi", "Neptunus"], correct: 2,
+        answer: "Neptunus.", explanation: "Kecepatan angin di Neptunus dapat melampaui 2.000 km/jam. Angkanya adalah perkiraan kecepatan angin planet, bukan kecepatan rata-rata seluruh atmosfer.",
+        think: "Apa yang perlu diketahui sebelum membandingkan cuaca di dua planet berbeda?",
+        source: "NASA — Neptune Facts", url: "https://science.nasa.gov/neptune/facts/"
+      },
+      {
+        id: "olympus-mons", category: "Antariksa", question: "Apa nama gunung berapi tertinggi yang diketahui di Tata Surya?",
+        choices: ["Olympus Mons di Mars", "Mauna Kea di Bumi", "Maat Mons di Venus"], correct: 0,
+        answer: "Olympus Mons, di Mars.", explanation: "Gunung berapi perisai ini menjulang sekitar 22 km di atas datum Mars—lebih dari dua kali tinggi Everest jika diukur dari permukaan laut Bumi. Ukuran pastinya bergantung pada titik acuan yang dipakai.",
+        think: "Kenapa membandingkan tinggi gunung di dua planet perlu menyebut titik acuannya?",
+        source: "NASA — Mars Facts", url: "https://science.nasa.gov/mars/facts/"
+      },
+      {
+        id: "sun-solar-mass", category: "Antariksa", question: "Kira-kira berapa bagian massa Tata Surya yang dimiliki Matahari?",
+        choices: ["Sekitar setengah", "Sekitar 99,8 persen", "Sekitar 10 persen"], correct: 1,
+        answer: "Sekitar 99,8 persen.", explanation: "Matahari menyimpan hampir seluruh massa Tata Surya. Semua planet, bulan, asteroid, komet, dan benda kecil lainnya bersama-sama membentuk sisa yang sangat kecil.",
+        think: "Kalau Matahari begitu dominan massanya, apa yang membuat planet tetap mengorbitnya?",
+        source: "NASA — Sun Facts", url: "https://science.nasa.gov/sun/facts/"
+      },
+      {
+        id: "jupiter-day", category: "Antariksa", question: "Berapa lama kira-kira satu hari di Jupiter?",
+        choices: ["9,9 jam", "24 jam", "9,9 hari"], correct: 0,
+        answer: "Sekitar 9,9 jam Bumi.", explanation: "Jupiter berotasi sangat cepat, sehingga memiliki hari terpendek di antara planet-planet Tata Surya. Satu tahunnya jauh lebih lama: sekitar 12 tahun Bumi.",
+        think: "Bagaimana rotasi cepat bisa memengaruhi bentuk dan atmosfer sebuah planet?",
+        source: "NASA — Jupiter Facts", url: "https://science.nasa.gov/jupiter/jupiter-facts/"
+      },
+      {
+        id: "greenland-shark-age", category: "Hewan", question: "Berapa lama hiu Greenland diperkirakan bisa hidup?",
+        choices: ["Sekitar 20–30 tahun", "Setidaknya 250 tahun, mungkin lebih dari 500", "Tepat 1.000 tahun"], correct: 1,
+        answer: "Sangat lama—perkiraannya bisa melampaui 250 tahun.", explanation: "Peneliti memperkirakan umur hiu Greenland dari protein pada lensa matanya. Penanggalan karbon memberi rentang yang lebar, sehingga angka pastinya tidak diketahui; beberapa perkiraan mencapai lebih dari 500 tahun.",
+        think: "Kenapa jawaban ilmiah kadang berbentuk rentang, bukan satu angka pasti?",
+        source: "NOAA Ocean Service — Greenland Shark", url: "https://oceanservice.noaa.gov/facts/greenland-shark.html"
+      },
+      {
+        id: "hummingbird-backward", category: "Hewan", question: "Burung apa yang dapat terbang mundur?",
+        choices: ["Kolibri", "Albatros", "Burung unta"], correct: 0,
+        answer: "Kolibri.", explanation: "Kolibri dapat bergerak maju, menyamping, melayang, dan terbang mundur. Bentuk serta gerakan sayapnya memungkinkan mereka tetap stabil saat mengambil nektar dari bunga.",
+        think: "Apa keuntungan bisa bergerak mundur saat mencari makan di ruang sempit?",
+        source: "San Diego Zoo Wildlife Alliance — Hummingbird", url: "https://animals.sandiegozoo.org/animals/hummingbird"
+      },
+      {
+        id: "axolotl-regrow", category: "Hewan", question: "Hewan apa yang dikenal mampu menumbuhkan kembali anggota tubuh yang hilang?",
+        choices: ["Axolotl", "Panda", "Elang"], correct: 0,
+        answer: "Axolotl, salamander dari Meksiko.", explanation: "Axolotl dapat meregenerasi anggota tubuh dan memperbaiki beberapa jaringan, termasuk bagian dari sumsum tulang belakang. Kemampuan ini terus diteliti; hasil regenerasi tidak berarti setiap jaringan dapat tumbuh ulang tanpa batas atau selalu identik.",
+        think: "Apa yang perlu diuji sebelum kemampuan regenerasi hewan bisa diterapkan ke manusia?",
+        source: "San Diego Zoo Wildlife Alliance — Axolotl", url: "https://animals.sandiegozoo.org/animals/axolotl"
+      },
+      {
+        id: "baobab-water", category: "Botani", question: "Apa fungsi penting batang besar pohon baobab?",
+        choices: ["Menyimpan air", "Menangkap serangga untuk dimakan", "Menghasilkan cahaya saat malam"], correct: 0,
+        answer: "Batangnya dapat menyimpan air.", explanation: "Baobab menyimpan air di batangnya yang tebal, membantu pohon bertahan di lingkungan yang kering. Umur beberapa pohon diperkirakan mencapai ribuan tahun, tetapi angka itu merupakan estimasi.",
+        think: "Adaptasi apa yang membantu tumbuhan bertahan saat air sulit didapat?",
+        source: "San Diego Zoo Wildlife Alliance — Baobab", url: "https://animals.sandiegozoo.org/animals/baobab"
+      },
+      {
+        id: "cactus-spines", category: "Botani", question: "Duri pada kaktus sebenarnya merupakan bagian apa?",
+        choices: ["Daun yang termodifikasi", "Akar yang tumbuh ke atas", "Bunga yang mengeras"], correct: 0,
+        answer: "Daun yang termodifikasi.", explanation: "Pada kaktus seperti prickly pear, duri berkembang dari daun yang termodifikasi. Bagian pipih dan berdaging yang tampak seperti daun sebenarnya adalah batang yang menyimpan air.",
+        think: "Bagaimana daun yang berubah menjadi duri membantu kaktus bertahan di tempat kering?",
+        source: "San Diego Zoo Wildlife Alliance — Prickly Pear Cactus", url: "https://animals.sandiegozoo.org/plants/prickly-pear-cactus"
+      },
+      {
+        id: "pitcher-plant-leaves", category: "Botani", question: "Bagian berbentuk kendi pada tanaman kantong semar adalah…",
+        choices: ["Daun khusus berbentuk perangkap", "Bunga yang berubah bentuk", "Akar yang tumbuh di udara"], correct: 0,
+        answer: "Daun khusus yang membentuk perangkap.", explanation: "Pada tanaman pitcher tertentu, daun membentuk wadah yang dapat menjebak serangga. Enzim pencernaan membantu memecah mangsa, sehingga tanaman memperoleh nutrisi tambahan dari lingkungan yang miskin unsur hara.",
+        think: "Apa bukti yang membedakan perangkap aktif dari sekadar bentuk daun yang kebetulan cekung?",
+        source: "San Diego Zoo Wildlife Alliance — American Pitcher Plant", url: "https://animals.sandiegozoo.org/plants/american-pitcher-plant"
+      },
+      {
+        id: "ocean-oxygen", category: "Bumi & Laut", question: "Dari mana kira-kira setengah produksi oksigen Bumi berasal?",
+        choices: ["Lautan, terutama organisme kecil yang berfotosintesis", "Gunung berapi", "Hutan hujan saja"], correct: 0,
+        answer: "Lautan, terutama plankton fotosintetik.", explanation: "Organisme mikroskopis di laut menyumbang kira-kira separuh produksi oksigen global. Namun produksi bukan berarti jumlah bersih yang ditambahkan: kehidupan laut juga memakai banyak oksigen yang dihasilkannya.",
+        think: "Kenapa penting membedakan jumlah yang diproduksi dari jumlah bersih yang tersisa?",
+        source: "NOAA Ocean Service — Ocean Oxygen", url: "https://oceanservice.noaa.gov/facts/ocean-oxygen.html"
+      },
+      {
+        id: "tectonic-speed", category: "Bumi & Laut", question: "Seberapa cepat lempeng tektonik bergerak?",
+        choices: ["Kurang lebih secepat kuku tumbuh", "Secepat mobil di jalan tol", "Puluhan meter setiap hari"], correct: 0,
+        answer: "Kira-kira secepat kuku tumbuh.", explanation: "Lempeng tektonik bergerak dengan laju yang berbeda-beda, biasanya beberapa sentimeter per tahun. Gerakannya lambat, tetapi selama jutaan tahun dapat memindahkan benua dan membentuk pegunungan.",
+        think: "Bagaimana ilmuwan mengukur gerakan yang hanya beberapa sentimeter per tahun?",
+        source: "USGS — How Fast Do Tectonic Plates Move?", url: "https://www.usgs.gov/faqs/how-fast-do-tectonic-plates-move"
+      },
+      {
+        id: "pangaea", category: "Bumi & Laut", question: "Apa nama super-benua yang pernah menyatukan sebagian besar daratan Bumi?",
+        choices: ["Atlantis", "Pangaea", "Lemuria"], correct: 1,
+        answer: "Pangaea.", explanation: "Sekitar 300 juta tahun lalu, sebagian besar daratan Bumi menyatu dalam satu super-benua bernama Pangaea. Lempeng tektonik kemudian memecahnya dan daratan perlahan bergerak menuju posisi sekarang.",
+        think: "Bukti apa yang bisa membantu ilmuwan menyimpulkan benua-benua pernah menyatu?",
+        source: "USGS — What Was Pangaea?", url: "https://www.usgs.gov/faqs/what-was-pangea"
+      },
+      {
+        id: "speed-of-light", category: "Fisika", question: "Berapa kecepatan cahaya di ruang hampa?",
+        choices: ["299.792.458 meter per detik", "299.792.458 kilometer per detik", "Sekitar 300 meter per detik"], correct: 0,
+        answer: "Tepat 299.792.458 meter per detik.", explanation: "Kecepatan cahaya di ruang hampa adalah nilai yang ditetapkan secara tepat dalam sistem satuan internasional. Di bahan seperti air atau kaca, cahaya bergerak lebih lambat.",
+        think: "Kenapa kecepatan cahaya dalam bahan bisa berbeda dari kecepatannya di ruang hampa?",
+        source: "NIST — Speed of Light", url: "https://physics.nist.gov/cgi-bin/cuu/Value?c"
+      },
+      {
+        id: "lhc-temperature", category: "Fisika", question: "Seberapa dingin magnet utama Large Hadron Collider di CERN?",
+        choices: ["Lebih hangat daripada ruang angkasa", "Lebih dingin daripada suhu latar ruang angkasa", "Sekitar suhu ruang"], correct: 1,
+        answer: "Sekitar 1,9 kelvin—lebih dingin daripada ruang angkasa.", explanation: "Magnet utama LHC dijaga pada sekitar 1,9 K (−271,3 °C). Sebagai pembanding, suhu latar kosmik ruang angkasa sekitar 2,7 K; angka perbandingan ini merujuk pada lingkungan ruang angkasa yang sangat dingin, bukan semua lokasi di alam semesta.",
+        think: "Kenapa eksperimen partikel membutuhkan magnet superkonduktor yang sangat dingin?",
+        source: "CERN — Cryogenics", url: "https://home.cern/science/engineering/cryogenics-low-temperatures-high-performance/"
+      },
+      {
+        id: "lightning-hot", category: "Fisika", question: "Seberapa panas udara di sekitar saluran petir sesaat setelah sambaran?",
+        choices: ["Sekitar 500 °F", "Sekitar 5.000 °F", "Sekitar 50.000 °F"], correct: 2,
+        answer: "Sekitar 50.000 °F—lebih panas daripada permukaan Matahari.", explanation: "Saluran petir memanaskan udara sekitarnya hingga kira-kira 28.000 °C untuk sesaat. Perbandingan ini berlaku untuk udara di sekitar saluran petir dan permukaan Matahari, bukan bagian dalam Matahari.",
+        think: "Bagaimana udara yang memuai cepat setelah dipanaskan menghasilkan suara guntur?",
+        source: "NOAA National Severe Storms Laboratory — Lightning", url: "https://www.nssl.noaa.gov/education/svrwx101/lightning/"
+      },
+      {
+        id: "oxford-1096", category: "Sejarah", question: "Sejak tahun berapa pengajaran tercatat sudah berlangsung di Oxford?",
+        choices: ["1096", "1492", "1776"], correct: 0,
+        answer: "Setidaknya sejak 1096.", explanation: "Universitas Oxford tidak memiliki tanggal pendirian yang pasti, tetapi ada bukti bahwa pengajaran telah berlangsung di sana pada 1096. Jadi lebih tepat menyebut awal pengajaran yang tercatat, bukan tanggal resmi pendirian.",
+        think: "Kenapa tanggal awal kegiatan sebuah universitas tidak selalu sama dengan tanggal pendiriannya?",
+        source: "University of Oxford — History", url: "https://www.ox.ac.uk/about/the-university/history"
+      },
+      {
+        id: "marie-curie-two-nobels", category: "Sejarah", question: "Siapa orang pertama yang menerima dua Hadiah Nobel?",
+        choices: ["Albert Einstein", "Marie Curie", "Ada Lovelace"], correct: 1,
+        answer: "Marie Curie.", explanation: "Curie menerima Hadiah Nobel Fisika pada 1903 dan Hadiah Nobel Kimia pada 1911. Ia orang pertama yang meraih dua Nobel; ia bukan satu-satunya orang yang pernah melakukannya.",
+        think: "Apa bedanya menjadi orang pertama yang mencapai sesuatu dengan menjadi satu-satunya?",
+        source: "Nobel Prize — Marie Curie Facts", url: "https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/facts/"
+      },
+      {
+        id: "ada-lovelace-program", category: "Sejarah", question: "Siapa yang menulis uraian awal tentang langkah-langkah untuk mesin komputasi pada 1843?",
+        choices: ["Ada Lovelace", "Grace Hopper", "Alan Turing"], correct: 0,
+        answer: "Ada Lovelace.", explanation: "Catatan Lovelace tentang Analytical Engine memuat urutan operasi untuk menghitung bilangan Bernoulli. Ia sering disebut programmer komputer pertama, meski sejarawan masih memperdebatkan luas dan orisinalitas kontribusinya.",
+        think: "Apa yang membuat sebuah urutan instruksi layak disebut program, bahkan sebelum ada komputer modern?",
+        source: "Computer History Museum — Ada Lovelace", url: "https://www.computerhistory.org/babbage/adalovelace/"
       }
     ];
+    FACTS.push(...window.SELA_ADDITIONAL_FACTS);
 
+    function shuffleFacts(facts) {
+      const shuffled = [...facts];
+      for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+      }
+      try {
+        const lastFirstId = sessionStorage.getItem("sela-last-first-fact");
+        if (shuffled.length > 1 && shuffled[0].id === lastFirstId) {
+          const swapIndex = 1 + Math.floor(Math.random() * (shuffled.length - 1));
+          [shuffled[0], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[0]];
+        }
+        sessionStorage.setItem("sela-last-first-fact", shuffled[0].id);
+      } catch { /* The random order still works if session storage is unavailable. */ }
+      return shuffled;
+    }
+
+    const SHUFFLED_FACTS = shuffleFacts(FACTS);
     const CATEGORIES = ["Semua", ...new Set(FACTS.map((fact) => fact.category))];
+    const THEMES = {
+      "Semua": { id: "semua", color: "#f5f5ef" },
+      "Antariksa": { id: "antariksa", color: "#f0eff7" },
+      "Hewan": { id: "hewan", color: "#f5f2e9" },
+      "Sejarah": { id: "sejarah", color: "#f5eee7" },
+      "Botani": { id: "botani", color: "#f0f4ed" },
+      "Bumi & Laut": { id: "bumi-laut", color: "#edf4f7" },
+      "Fisika": { id: "fisika", color: "#eff3f4" }
+    };
     const STORAGE_KEY = "sela-progress-v1";
     const mainPanel = document.querySelector("#mainPanel");
     const categoryBar = document.querySelector("#categoryBar");
@@ -432,7 +776,7 @@
     const state = {
       view: "explore",
       category: "Semua",
-      currentFactId: FACTS[0].id,
+      currentFactId: SHUFFLED_FACTS[0].id,
       sessionReadIds: new Set(),
       guess: null,
       confidence: null,
@@ -458,8 +802,8 @@
     }
 
     function visibleFacts() {
-      if (state.view === "saved") return FACTS.filter((fact) => state.savedIds.has(fact.id));
-      return state.category === "Semua" ? FACTS : FACTS.filter((fact) => fact.category === state.category);
+      if (state.view === "saved") return SHUFFLED_FACTS.filter((fact) => state.savedIds.has(fact.id));
+      return state.category === "Semua" ? SHUFFLED_FACTS : SHUFFLED_FACTS.filter((fact) => fact.category === state.category);
     }
 
     function currentFact() {
@@ -545,7 +889,7 @@
             <div class="answer-status ${isCorrect ? "" : "is-wrong"}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${isCorrect ? "Tebakanmu tepat" : "Tebakan meleset—jadi tahu sekarang"} · ${confidenceLabels[state.confidence]}</div>
             <h3 class="answer-title">${escapeHtml(fact.answer)}</h3>
             <p class="answer-copy">${escapeHtml(fact.explanation)}</p>
-            <p class="answer-note"><strong>Pikirkan lagi:</strong> ${escapeHtml(fact.think)}</p>
+            <p class="answer-note"><strong>Pikirkan lagi:</strong> ${escapeHtml(fact.think || "Bukti apa yang bisa kamu cari untuk menguji fakta ini?")}</p>
             <div class="source-row"><span class="source-caption">Baca sumber</span><a class="source-link" href="${escapeHtml(fact.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(fact.source)} <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5h5v5m-.5-4.5L11 13m-2-6H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
             <div class="answer-footer"><p>${state.sessionReadIds.size >= target ? "Sesi selesai—waktu yang pas untuk jeda." : "Nggak ada feed yang harus dikejar. Lanjut hanya kalau kamu mau."}</p><button class="next-button" type="button" data-action="next">${state.sessionReadIds.size >= target ? "Tutup sesi" : "Fakta berikutnya"}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           </section>` : ""}
@@ -567,6 +911,10 @@
     }
 
     function render() {
+      const theme = THEMES[state.category] || THEMES["Semua"];
+      document.documentElement.dataset.theme = theme.id;
+      document.querySelector('meta[name="theme-color"]').content = theme.color;
+      document.querySelector("#factCatalogCount").textContent = FACTS.length;
       renderCategories();
       renderProgress();
       if (state.view === "saved") renderSaved();

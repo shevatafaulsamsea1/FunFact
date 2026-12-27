@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Windows
+Thumbs.db
